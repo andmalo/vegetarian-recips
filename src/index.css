@@ -1,0 +1,52 @@
+:root {
+  --green-dark: #2d7a4f;
+  --green-mid: #3a9e68;
+  --green-light: #e8f5ee;
+  --green-pale: #f4faf6;
+  --accent: #f5a623;
+  --text: #3b4f3b;
+  --text-heading: #1a2e1a;
+  --text-muted: #6b8c6b;
+  --bg: #f9fdf9;
+  --white: #ffffff;
+  --border: #d4e8d4;
+  --shadow-sm: 0 2px 8px rgba(45, 122, 79, 0.08);
+  --shadow-md: 0 4px 20px rgba(45, 122, 79, 0.14);
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  font: 16px/1.6 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+h1, h2, h3 {
+  font-family: var(--sans);
+  font-weight: 700;
+  color: var(--text-heading);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
