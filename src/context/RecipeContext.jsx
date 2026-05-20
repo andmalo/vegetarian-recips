@@ -8,13 +8,20 @@ export function RecipeProvider({ children }) {
   const [loading, setLoading] = useState(false)
   const [hasSearched, setHasSearched] = useState(false)
   const [searchError, setSearchError] = useState(false)
+  const [intolerances, setIntolerances] = useState([])
+
+  const toggleIntolerance = (value) => {
+    setIntolerances(prev =>
+      prev.includes(value) ? prev.filter(i => i !== value) : [...prev, value]
+    )
+  }
 
   const handleSearch = async (query) => {
     setLoading(true)
     setHasSearched(true)
     setSearchError(false)
     try {
-      const results = await searchRecipes(query)
+      const results = await searchRecipes(query, intolerances)
       setRecipes(results)
     } catch {
       setRecipes([])
@@ -25,7 +32,7 @@ export function RecipeProvider({ children }) {
   }
 
   return (
-    <RecipeContext.Provider value={{ recipes, loading, hasSearched, searchError, handleSearch }}>
+    <RecipeContext.Provider value={{ recipes, loading, hasSearched, searchError, handleSearch, intolerances, toggleIntolerance }}>
       {children}
     </RecipeContext.Provider>
   )

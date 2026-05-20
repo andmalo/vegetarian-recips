@@ -1,9 +1,18 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
 .bar {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0;
   max-width: 560px;
+  width: 100%;
   margin: 0 auto;
   filter: drop-shadow(0 2px 8px rgba(45, 122, 79, 0.12));
 }
@@ -49,4 +58,49 @@
 .button:hover {
   background: var(--green-mid);
   border-color: var(--green-mid);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 560px;
+}
+
+.filtersLabel {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+.chip {
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--green-dark);
+  color: var(--green-dark);
+}
+
+.chipActive {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: var(--white);
+}
+
+.chipActive:hover {
+  background: var(--green-mid);
+  border-color: var(--green-mid);
+  color: var(--white);
 }

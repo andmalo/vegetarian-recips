@@ -4,7 +4,7 @@ const API_KEY = import.meta.env.VITE_SPOONACULAR_KEY
 const BASE_URL = 'https://api.spoonacular.com'
 console.log('API KEY:', API_KEY)
 
-export const searchRecipes = async (query) => {
+export const searchRecipes = async (query, intolerances = []) => {
   const response = await axios.get(`${BASE_URL}/recipes/complexSearch`, {
     params: {
       query: query,
@@ -12,6 +12,7 @@ export const searchRecipes = async (query) => {
       apiKey: API_KEY,
       number: 12,
       addRecipeInformation: true,
+      ...(intolerances.length > 0 && { intolerances: intolerances.join(',') }),
     }
   })
   return response.data.results
